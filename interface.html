@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Mon espace — Comprendre le diabète</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfcff;--ink:#0f172a;--muted:#5b6678;--line:#dde3ee;--card:#fff;--ac:#3b6cff;
+  --r:20px;--fs:17px;--fw:500;--lh:1.5;--bw:1.5px;--ease:cubic-bezier(.2,.8,.2,1);--hov:-3px;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1020;--ink:#eef2ff;--muted:#a9b4cb;--line:#2a3550;--card:#131b33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--ink:#eef2ff;--muted:#a9b4cb;--line:#2a3550;--card:#131b33;color-scheme:dark}
+
+/* Thèmes selon l'âge */
+html[data-age=kid]{--font:"Fredoka",system-ui,sans-serif;--fs:19px;--fw:500;--r:30px;--bw:3px;--ease:cubic-bezier(.3,1.5,.5,1);--hov:-6px}
+html[data-age=young]{--r:26px;--fs:17px}
+html[data-age=senior]{--font:"Atkinson Hyperlegible",Verdana,sans-serif;--fs:23px;--fw:700;--lh:1.7;--r:16px;--bw:3px;
+  --ink:#000;--muted:#2b3445;--line:#6b7588;--hov:0px}
+@media (prefers-color-scheme:dark){html[data-age=senior]:not([data-theme="light"]){--ink:#fff;--muted:#dbe2f0;--line:#8f9bb3}}
+html[data-theme="dark"][data-age=senior]{--ink:#fff;--muted:#dbe2f0;--line:#8f9bb3}
+
+*,*::before,*::after{box-sizing:inherit}
+html{font-size:var(--fs);height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:var(--fw);
+  line-height:var(--lh);overflow:hidden;-webkit-font-smoothing:antialiased;transition:background .6s,color .6s}
+button,input{font:inherit;color:inherit}
+
+/* Panneau profil et formulaire */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,10,25,.55);display:flex;opacity:0;transition:opacity .25s}
+.ov.on{opacity:1}.ov[hidden]{display:none}
+.sheet{position:relative;width:min(480px,100%);height:100%;overflow-y:auto;background:var(--bg);padding:3.6rem 1.4rem 2rem;text-align:left;transform:translateX(-36px);transition:transform .4s var(--ease)}
+.ov.on .sheet{transform:none}
+.x{position:absolute;top:12px;right:14px;width:2.6rem;height:2.6rem;border-radius:50%;border:var(--bw) solid var(--line);background:var(--card);font-size:1.4rem;cursor:pointer}
+.sheet h2{margin:0 0 1rem;font-size:1.4rem}
+.sheet .muted{color:var(--muted);margin:0}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;margin:0 0 1.2rem}.rec dt{color:var(--muted)}.rec dd{margin:0;font-weight:700}
+.btn{display:block;width:100%;margin-top:.8rem;padding:.95rem 1rem;border-radius:var(--r);border:var(--bw) solid var(--line);background:var(--card);font-weight:700;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.hosp{background:#e5484d;border-color:#e5484d;color:#fff}
+.btn.pdf{background:linear-gradient(135deg,#4f8cff,#7b6cff);border:0;color:#fff;margin-top:1.4rem}
+.fr{margin-top:1rem}.fr>label:first-child{display:block;font-weight:700;font-size:.92rem;margin-bottom:.3rem}
+.fr input:not([type=checkbox]),.fr select,.fr textarea{width:100%;font:inherit;padding:.7rem .8rem;border:var(--bw) solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);transition:opacity .25s,background .25s}
+.fr :disabled{opacity:.4;background:var(--line)}
+.unk{display:flex;gap:.5rem;align-items:center;margin-top:.4rem;font-size:.85rem;color:var(--muted);cursor:pointer}
+.info{margin-left:.4rem;border:0;background:none;color:var(--ac);font-size:1rem;cursor:pointer}
+.tip{margin:.2rem 0 .5rem;font-size:.85rem;color:var(--muted);background:var(--card);border-radius:10px;padding:.6rem .8rem}
+.okbox{margin-top:1rem;padding:1rem;border-radius:var(--r);background:color-mix(in srgb,#2fd2b4 18%,var(--card));border:var(--bw) solid #2fd2b4;font-size:.92rem}
+.err{color:#e5484d;font-weight:700;margin:.8rem 0 0}
+
+body{height:auto;min-height:100%;overflow:auto}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60rem 30rem at 85% -10%,color-mix(in srgb,#4f8cff 14%,transparent),transparent),radial-gradient(45rem 28rem at -10% 0%,color-mix(in srgb,#2fd2b4 12%,transparent),transparent)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:.8rem;padding:.7rem 1.2rem;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#4f8cff,#2fd2b4,#ff7a90,#ffb84d)}
+#pf{background:var(--card);border:var(--bw) solid var(--line);color:var(--ink);border-radius:99px;padding:.5rem 1rem;font-weight:700;font-size:.92rem;cursor:pointer;transition:border-color .25s,transform .25s}
+#pf:hover{border-color:var(--ac);transform:translateY(-2px)}
+.br{display:flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:-.02em}
+#mn{margin-left:auto;display:none;background:var(--card);border:var(--bw) solid var(--line);border-radius:99px;padding:.5rem 1rem;font-weight:700;cursor:pointer}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2rem;max-width:1240px;margin:0 auto;padding:1.6rem 1.2rem 3rem}
+.in>*{animation:up .6s var(--ease) calc(var(--i,0)*.07s) backwards}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes fade{from{opacity:0}}
+.eyebrow{margin:0 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+h1{margin:0;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.lead{margin:.8rem 0 0;font-size:1.1rem;color:var(--muted);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{border:var(--bw) solid var(--line);background:var(--card);border-radius:99px;padding:.35rem .9rem;font-size:.85rem;font-weight:700;display:inline-flex;align-items:center;gap:.5rem}
+.chip::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem;box-shadow:0 1px 2px rgba(15,23,42,.05),0 14px 30px -22px rgba(15,23,42,.3)}
+.card h2{margin:0 0 .6rem;font-size:1.05rem}
+.card ul{margin:0;padding-left:1.2rem}.card li{margin:.4rem 0}.card a,.lnk{color:var(--ac);font-weight:700}
+.sec{margin:2rem 0 .8rem;font-size:1.3rem}
+.srch{width:100%;font:inherit;padding:.85rem 1.1rem;border:var(--bw) solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);transition:border-color .25s}
+.srch:focus{border-color:var(--ac);outline:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.qc{display:flex;gap:.9rem;align-items:flex-start;text-align:left;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;cursor:pointer;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.qc:hover{transform:translateY(var(--hov));border-color:var(--c);box-shadow:0 14px 28px -18px var(--c)}
+.qc b{display:block}.qc small{display:block;margin-top:.25rem;color:var(--muted);font-size:.82rem;line-height:1.4;font-weight:inherit}
+.ic{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:color-mix(in srgb,var(--c,#4f8cff) 22%,var(--card))}
+.muted{color:var(--muted)}
+.foot{margin:1.6rem 0 0;font-size:.8rem;color:var(--muted);text-align:center}
+.lnk{background:none;border:0;cursor:pointer;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.side{position:sticky;top:5.2rem;align-self:start;max-height:calc(100vh - 6.4rem);overflow-y:auto;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:1rem;box-shadow:0 14px 30px -22px rgba(15,23,42,.35)}
+.st{margin:.2rem .4rem .6rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cl{display:none}
+.grp{border-top:1px solid var(--line);padding:.3rem 0}
+.grp summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:.6rem .5rem;font-weight:800;font-size:.92rem}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary::after{content:"";width:.55rem;height:.55rem;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
+.grp[open] summary::after{transform:rotate(-135deg)}
+.grp[open]>.qi{animation:fade .35s ease backwards}
+.qi{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;border-radius:10px;padding:.55rem .6rem;cursor:pointer;font-size:.9rem;transition:background .2s,border-color .2s}
+.qi:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.qi.on{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);font-weight:800}
+.lg{display:block;width:100%;margin-top:.8rem;padding:.7rem;border-radius:12px;border:1px dashed var(--line);background:none;color:var(--muted);font-size:.8rem;cursor:pointer;text-align:left}
+.lg small{font-size:.74rem}
+.bk,.pnb{background:none;border:0;color:var(--ac);font-weight:700;cursor:pointer;padding:0 0 .8rem;font-size:.92rem}
+.fig{margin:1.6rem 0 0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:1rem}
+.dg{width:100%;height:auto;display:block;font-size:13px}
+.dg text{fill:var(--ink)}.dg .m{fill:var(--muted)}
+.dg .ax{stroke:var(--line);stroke-width:2;fill:none}.dg .bx{fill:var(--card);stroke:var(--line);stroke-width:2}
+figcaption{margin-top:.6rem;font-size:.82rem;color:var(--muted)}
+.body{margin:1.2rem 0 0;max-width:68ch;font-size:1.02rem}
+.more{margin-top:1rem}.more summary{cursor:pointer;font-weight:700;color:var(--ac)}
+.alert{margin-top:1.2rem;padding:1rem 1.2rem;border-left:6px solid #e5484d;border-radius:var(--r);background:color-mix(in srgb,#e5484d 10%,var(--card));font-weight:700}
+.pn{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin-top:1.4rem}
+.kp b{display:block;font-size:1.8rem;letter-spacing:-.02em;color:var(--ac)}.kp span{font-size:.88rem;color:var(--muted)}
+.ppl{display:flex;flex-wrap:wrap;gap:.3rem;margin:.8rem 0}
+.bar{display:grid;grid-template-columns:6.5rem 1fr 3rem;gap:.7rem;align-items:center;margin:.5rem 0;font-size:.9rem}
+.bar i{display:block;height:.8rem;border-radius:9px;background:var(--line);overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:var(--c);animation:grow 1s var(--ease) backwards}
+@keyframes grow{from{width:0}}
+.sheet h3{margin:1.2rem 0 .2rem;font-size:1rem}.sheet p,.sheet li{font-size:.92rem;color:var(--muted)}.sheet ul{padding-left:1.1rem;margin:.3rem 0}
+@media (max-width:999px){
+  .wrap{display:block}#mn{display:inline-flex}
+  .side{position:fixed;z-index:40;top:0;right:0;bottom:0;max-height:none;width:min(360px,92vw);border-radius:var(--r) 0 0 var(--r);transform:translateX(105%);transition:transform .4s var(--ease)}
+  .side.open{transform:none}
+  .cl{display:block;position:absolute;top:.6rem;right:.8rem;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+}
+@media (max-width:760px){.two{grid-template-columns:1fr}.br span{display:none}.pn{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.in>*{animation-name:fade}.grp[open]>.qi,.bar i::after{animation:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <button id="pf"></button>
+  <span class="br"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C11 1 2 11 2 17a9 9 0 0 0 18 0C20 11 11 1 11 1z" fill="#4f8cff"/><path d="M6 17a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Comprendre le diabète</span></span>
+  <button id="mn" aria-label="Ouvrir le menu des questions">Questions ☰</button>
+</header>
+<div class="wrap"><main id="main" aria-live="polite"></main><aside class="side" id="side" aria-label="Menu des questions"></aside></div>
+<div id="ov" class="ov" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=['#4f8cff','#2fd2b4','#ff7a90','#ffb84d','#9b7bff'];
+const L={
+  role:{patient:'Je vis avec le diabète',proche:'Proche ou aidant'},
+  age:{lt18:'Moins de 18 ans','18-35':'18 – 35 ans','36-59':'36 – 59 ans','60p':'60 ans et plus'},
+  type:{t1:'Diabète de type 1',t2:'Diabète de type 2',unk:'Type à préciser'},
+  since:{lt3m:'Moins de 3 mois',m3y1:'3 mois à 1 an',y1_5:'1 à 5 ans',y5_10:'5 à 10 ans',y10p:'Plus de 10 ans'}
+};
+/* Profil : lu dans le fragment de l'adresse (#), jamais envoyé à un serveur ni stocké */
+const Q=new URLSearchParams(location.hash.slice(1));
+const S={name:(Q.get('n')||'').slice(0,24),role:Q.get('r')||'',age:Q.get('a')||'',type:Q.get('t')||'',since:Q.get('s')||''};
+if(!S.name||!L.role[S.role]||!L.age[S.age]||!L.since[S.since])location.replace('index.html');
+const theme=()=>({lt18:'kid','18-35':'young','36-59':'adult','60p':'senior'}[S.age]||'adult');
+const tu=()=>S.age==='lt18'||S.age==='18-35';
+const t=(v,j)=>tu()?j:v;
+const detail=()=>({kid:1,young:1,adult:2,senior:3}[theme()]);
+document.documentElement.dataset.age=theme();
+$('#pf').textContent='👤 Mon Profil ('+S.name+')';
+/* Contenu de la page principale */
+const TOP=[
+['🧬','Le diabète, c’est quoi ?','Le corps a du mal à utiliser le sucre (glucose) du sang comme énergie, parce que l’insuline manque ou agit mal.','Type 1 : le pancréas ne fabrique plus d’insuline. Il apparaît surtout chez l’enfant et le jeune adulte, et n’est lié ni à l’alimentation ni à un manque de volonté. Type 2 : le corps utilise mal l’insuline. Plus fréquent avec l’âge, il est favorisé par l’hérédité, le surpoids et le manque d’activité.'],
+['💉','L’insuline','Hormone qui fait entrer le sucre du sang dans les cellules. Si le corps n’en fait plus assez, on en apporte avec un stylo ou une pompe.','Le type 1 nécessite toujours de l’insuline. Dans le type 2, elle devient utile quand les comprimés, l’alimentation et l’activité ne suffisent plus : ce n’est pas un échec. L’insuline lente agit toute la journée, la rapide agit au moment des repas. Les doses sont fixées avec l’équipe médicale.'],
+['📊','Contrôler sa glycémie','Mesurer le sucre dans le sang aide à adapter repas, activité et traitement, et à éviter les valeurs trop basses ou trop hautes.','On mesure au bout du doigt ou avec un capteur. L’HbA1c est une prise de sang, en général tous les 3 mois : elle donne la moyenne du sucre sur les 3 derniers mois. L’objectif est personnel : il est fixé avec le médecin (souvent autour de 7 %).'],
+['🔥','L’hyperglycémie (trop de sucre)','Trop de sucre dans le sang. Signes : grande soif, envie d’uriner souvent, fatigue, vue floue.','Que faire : boire de l’eau, mesurer la glycémie et suivre le plan donné par l’équipe médicale. Appelez le 112 en cas de nausées ou vomissements, douleurs au ventre, respiration rapide, haleine fruitée ou somnolence : cela peut être grave, surtout dans le type 1.'],
+['🧊','L’hypoglycémie (pas assez de sucre)','Pas assez de sucre dans le sang (souvent sous 70 mg/dl). Signes : tremblements, sueurs, faim soudaine, pâleur, vertiges, irritabilité.','Geste immédiat : prendre 15 g de sucre rapide (3 morceaux de sucre ou un demi-verre de jus ou de soda non light), recontrôler après 15 minutes et recommencer si besoin. Si la personne est trop confuse pour avaler ou perd connaissance : rien à boire ni à manger, la mettre sur le côté, appeler le 112 (glucagon si disponible et si un proche sait l’utiliser).'],
+['🥗','L’alimentation','Il n’existe pas un seul régime diabétique ni d’aliment totalement interdit. L’idée : des repas réguliers et équilibrés.','Les glucides (pain, féculents, fruits, lait) font monter la glycémie : on les répartit sur la journée. L’index glycémique indique la vitesse de cette montée : céréales complètes, légumineuses et légumes la ralentissent. Idées reçues : le sucre ne provoque pas le diabète et on ne doit pas supprimer le pain. Selon le traitement : alimentation équilibrée, méditerranéenne ou comptage des glucides. Un diététicien aide à choisir.']];
+const PRIO=[
+['Comprendre les bases : diabète, insuline, glycémie','Savoir reconnaître et traiter une hypoglycémie','Rencontrer l’équipe de soins : médecin, diabétologue, infirmier, diététicien'],
+['Installer une routine de mesures et de repas qui tienne au quotidien','Apprendre à adapter selon les repas et l’activité','Oser parler de ce qui pèse : fatigue, stress, ras-le-bol'],
+['Faire le point chaque année : yeux, reins, pieds, tension','Se tenir au courant des nouveautés : capteurs, pompes','Éviter la lassitude et garder le cap']];
+const TIPS={
+k:['Ton quotidien : école, sport, sorties',['École : préviens un adulte de confiance et garde du sucre et ton matériel dans ton sac.','Sport : bouger, c’est top ! Mesure avant et après, et emporte une collation.','Sorties : tu peux faire comme les autres, il suffit de prévoir du sucre et ton matériel.','Aucune culpabilité : une glycémie qui varie, ça arrive à tout le monde.']],
+a:['Conseils pratiques : travail et conduite',['Travail : prévoyez des moments pour mesurer et manger, avec du sucre à portée de main. Prévenir un collègue de confiance peut aider.','Conduite : ne prenez pas le volant en cas de malaise ou d’hypoglycémie. Sous insuline, mesurez avant de partir selon les consignes de votre médecin et gardez du sucre dans la voiture.']],
+s:['Sécurité et soin des pieds',['Sécurité : gardez toujours du sucre sur vous, ainsi qu’une carte indiquant que vous avez le diabète. En cas de sueurs, tremblements ou confusion, prenez du sucre sans attendre.','Pieds : regardez-les chaque jour (plaie, rougeur, ampoule), séchez bien entre les orteils, ne marchez jamais pieds nus. Consultez vite en cas de plaie.','Médicaments : gardez la liste à jour et ne changez jamais une dose sans avis médical.']],
+p:['Comprendre et aider au quotidien',['Le diabète demande des gestes de chaque jour : ce n’est ni de la faute de la personne, ni une question de volonté.','Aider sans surveiller : proposez, demandez ce qui aide, évitez les remarques sur chaque aliment.','Savoir réagir : connaître les signes d’hypoglycémie, savoir où est le sucre et quand appeler le 112.']]};
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+
+/* Panneau profil et fiche de liaison */
+const ov=$('#ov');let ovt=0;
+function openSheet(h){clearTimeout(ovt);ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="x" aria-label="Fermer">×</button>${h}</div>`;ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));ov.querySelector('.x').onclick=closeSheet;ov.querySelector('.x').focus()}
+function closeSheet(){ov.classList.remove('on');ovt=setTimeout(()=>{ov.hidden=true;ov.innerHTML=''},280)}
+ov.addEventListener('click',e=>{
+  if(e.target===ov)closeSheet();
+  const h=e.target.dataset.h;if(h){const q=$('#t_'+h);q.hidden=!q.hidden}
+});
+ov.addEventListener('change',e=>{const u=e.target.dataset.u;if(!u)return;const f=$('#f_'+u);f.disabled=e.target.checked;if(e.target.checked)f.value=''});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeSheet()});
+
+$('#pf').onclick=()=>{
+  const rows=[['Prénom',S.name],['Statut',L.role[S.role]],['Âge',L.age[S.age]],['Type de diabète',L.type[S.type]],['Ancienneté',L.since[S.since]]];
+  openSheet(`<h2>👤 Mon profil</h2><dl class="rec">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1]||'—')}</dd>`).join('')}</dl>
+  <button class="btn" id="ed">✏️ Modifier mes choix</button>
+  <button class="btn hosp" id="ho">🏥 Je suis hospitalisé(e)</button>`);
+  $('#ed').onclick=()=>{location.href='index.html'};
+  $('#ho').onclick=hospForm;
+};
+const FLD=[['nom','Nom et prénom','text',0],['dob','Date de naissance','date',0],
+['cn','Personne de confiance à prévenir : nom','text',0],['ct','Personne de confiance : téléphone','tel',0],
+['type','Type de diabète','select',1],['an','Année du diagnostic','number',1],
+['hb','Dernière HbA1c','text',1,'L’HbA1c est une prise de sang qui reflète la glycémie moyenne des 3 derniers mois. Le résultat figure sur le bilan sanguin (en % ou en mmol/mol).'],
+['tt','Traitement détaillé (comprimés, insuline lente et rapide, doses)','textarea',1],
+['mat','Matériel utilisé (stylos, pompe, capteur…)','text',1],['reg','Régime suivi','text',1],
+['all','Allergies','text',1],['med','Médecin traitant / diabétologue','text',1]];
+const fld=([id,l,ty,u,h])=>{
+  const inp=ty==='textarea'?`<textarea id="f_${id}" rows="3"></textarea>`:ty==='select'?`<select id="f_${id}"><option value="">—</option><option>Type 1</option><option>Type 2</option><option>Autre / à préciser</option></select>`:`<input id="f_${id}" type="${ty}"${ty==='number'?' min="1930" max="2100"':''}>`;
+  return `<div class="fr"><label for="f_${id}">${l}${h?`<button type="button" class="info" data-h="${id}" aria-label="Explication">ⓘ</button>`:''}</label>${h?`<p class="tip" id="t_${id}" hidden>${h}</p>`:''}${inp}${u?`<label class="unk"><input type="checkbox" data-u="${id}"> Je ne connais pas la réponse</label>`:''}</div>`;
+};
+function hospForm(){
+  openSheet(`<h2>🏥 Fiche de liaison hospitalière</h2><p class="muted">Remplissez ce que vous savez : un PDF clair sera créé pour l’équipe soignante.</p>${FLD.map(fld).join('')}
+  <p class="err" id="err" role="alert"></p><button class="btn pdf" id="mk">📄 Générer mon PDF</button>
+  <p class="okbox" id="okb" hidden>✅ Votre fiche d’hospitalisation PDF a bien été générée ! Pour respecter votre vie privée, aucune information n’est sauvegardée sur ce site. Vos données s’effaceront dès que vous quitterez cette page. Conservez précieusement ce PDF sur votre téléphone ou imprimez-le. Si vous avez besoin d’un autre fichier ou si votre traitement change, il vous suffira de répondre à nouveau aux questions.</p>`);
+  $('#f_nom').value=S.name;$('#f_type').value={t1:'Type 1',t2:'Type 2'}[S.type]||'';
+  $('#mk').onclick=makePdf;
+}
+async function savePdf(doc,name){
+  try{const d=window.claude&&await claude.use('downloads');
+    if(d){await d.save({filename:name,data:doc.output('blob')});return true}
+  }catch(e){if(e&&e.code==='declined')return false}
+  doc.save(name);return true;
+}
+async function makePdf(){
+  const er=$('#err');er.textContent='';
+  const J=window.jspdf;if(!J){er.textContent='Le générateur de PDF n’a pas pu se charger. Vérifiez la connexion et rechargez la page.';return}
+  if(!$('#f_nom').value.trim()){er.textContent='Merci d’indiquer votre nom et prénom.';$('#f_nom').focus();return}
+  const doc=new J.jsPDF({unit:'mm',format:'a4'});let y=20;
+  doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('Fiche de liaison hospitalière',20,y);y+=7;
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Patient diabétique - fiche remplie par le patient le '+new Date().toLocaleDateString('fr-BE'),20,y);y+=4;
+  doc.line(20,y,190,y);y+=8;
+  FLD.forEach(([id,l,,u])=>{
+    const el=$('#f_'+id),unk=u&&$(`[data-u="${id}"]`).checked;
+    let v=unk?'Non connu du patient':(el.value.trim()||'Non renseigné');
+    if(id==='dob'&&!unk&&el.value)v=el.value.split('-').reverse().join('/');
+    const A=doc.splitTextToSize(l,170),B=doc.splitTextToSize(v,170);
+    if(y+(A.length+B.length)*5+4>280){doc.addPage();y=20}
+    doc.setFont('helvetica','bold');doc.text(A,20,y);y+=A.length*5;
+    doc.setFont('helvetica','normal');doc.text(B,20,y);y+=B.length*5+4;
+  });
+  doc.setFontSize(8);doc.text('Document rempli par le patient : il ne remplace pas un dossier médical. Aucune donnée n’est conservée par le site.',20,287);
+  if(await savePdf(doc,'fiche-liaison-hospitaliere.pdf')){const o=$('#okb');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+
+
+/* Schémas */
+const sv=(h,b,l)=>`<svg class="dg" viewBox="0 0 600 ${h}" role="img" aria-label="${l}">${b}</svg>`;
+const gl=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffb84d"/>`;
+const key=x=>`<rect x="${x}" y="108" width="12" height="20" rx="3" fill="#9b7bff"/><path d="M${x+6} 132v18m-5-5l5 5 5-5" stroke="#9b7bff" stroke-width="2" fill="none"/>`;
+function pan(x,tt,nb,nin,k,cap){
+  let b=`<text x="${x+130}" y="20" text-anchor="middle" font-weight="700" font-size="15">${tt}</text><rect x="${x}" y="32" width="260" height="70" rx="14" fill="#ff7a90" fill-opacity=".16"/><text class="m" x="${x+12}" y="49" font-size="11">Sang</text><rect x="${x}" y="160" width="260" height="62" rx="18" fill="none" stroke="#2fd2b4" stroke-width="3"/><text class="m" x="${x+12}" y="238" font-size="11">Cellule</text><text x="${x+130}" y="262" text-anchor="middle" font-size="13">${cap}</text>`;
+  for(let i=0;i<nb;i++)b+=gl(x+34+(i%6)*40,68+Math.floor(i/6)*24);
+  for(let i=0;i<nin;i++)b+=gl(x+66+i*64,191);
+  if(k)for(let i=0;i<3;i++)b+=key(x+54+i*72);
+  return b;
+}
+const hrs=y=>[0,6,12,18,24].map((h,i)=>`<text class="m" x="${60+i*125}" y="${y}" text-anchor="middle" font-size="12">${h} h</text>`).join('');
+const sv0=()=>sv(275,pan(20,'Sans diabète',5,3,1,'Le sucre entre dans les cellules')+pan(320,'Avec un diabète',12,0,0,'Le sucre reste dans le sang'),'Schéma : le sucre, l’insuline et les cellules');
+const sv1=()=>sv(255,`<path class="ax" d="M60 24V200H570"/>${hrs(222)}<path d="M60 118H560" stroke="#9b7bff" stroke-width="5" stroke-linecap="round"/>`+
+  [206,310,456].map(x=>`<path d="M${x-14} 200Q${x+8} 20 ${x+44} 200" fill="#2fd2b4" fill-opacity=".3" stroke="#2fd2b4" stroke-width="3"/><text x="${x+10}" y="246" text-anchor="middle" font-size="16">🍽️</text>`).join('')+
+  `<circle cx="76" cy="36" r="5" fill="#9b7bff"/><text x="88" y="40">Insuline lente</text><circle cx="230" cy="36" r="5" fill="#2fd2b4"/><text x="242" y="40">Insuline rapide (repas)</text>`,'Schéma : action des insulines sur 24 heures');
+const sv2=()=>sv(252,`<rect x="60" y="153" width="500" height="60" fill="#2fd2b4" fill-opacity=".18"/><path class="ax" d="M60 20V230H570"/><text class="m" x="52" y="157" text-anchor="end" font-size="11">180</text><text class="m" x="52" y="217" text-anchor="end" font-size="11">70</text><text class="m" x="52" y="30" text-anchor="end" font-size="10">mg/dl</text><text class="m" x="68" y="40" font-size="12">Trop haut</text><text class="m" x="68" y="170" font-size="12">Zone cible (à définir avec le médecin)</text><text class="m" x="68" y="226" font-size="12">Trop bas</text><path d="M60 190C100 188 140 130 200 128S270 190 310 186 360 110 410 112 470 192 560 188" fill="none" stroke="#4f8cff" stroke-width="4" stroke-linecap="round"/>${hrs(247)}`,'Courbe de glycémie sur une journée');
+const flow=(hl,st)=>{
+  const z=[['> 180','#ff7a90','Trop haut'],['70–180','#2fd2b4','Zone cible'],['< 70','#ffb84d','Trop bas']];
+  return z.map((q,i)=>{const on=(hl==='hyper'&&!i)||(hl==='hypo'&&i==2);return `<rect x="30" y="${16+i*62}" width="86" height="56" rx="12" fill="${q[1]}" fill-opacity="${on?1:.3}"/><text x="73" y="${50+i*62}" text-anchor="middle" font-weight="700" style="fill:#0f172a">${q[0]}</text><text class="m" x="124" y="${50+i*62}" font-size="12">${q[2]}</text>`}).join('')
+  +`<text class="m" x="73" y="208" text-anchor="middle" font-size="11">mg/dl</text>`
+  +st.map((s,i)=>`<rect class="bx" x="270" y="${16+i*62}" width="320" height="50" rx="12" style="stroke:${hl==='hyper'?'#ff7a90':'#ffb84d'}"/><text x="288" y="${46+i*62}" font-size="13">${s}</text>${i<2?`<path class="ax" d="M430 ${68+i*62}v8m-4-4l4 4 4-4"/>`:''}`).join('');
+};
+const sv3=()=>sv(215,flow('hyper',['1 · Boire de l’eau','2 · Mesurer la glycémie','3 · Suivre le plan de l’équipe médicale']),'Repères et réflexes en cas d’hyperglycémie');
+const sv4=()=>sv(215,flow('hypo',['1 · Prendre 15 g de sucre rapide','2 · Attendre 15 minutes','3 · Recontrôler, recommencer si besoin']),'Repères et règle des 15 en cas d’hypoglycémie');
+const sv5=()=>sv(240,`<circle cx="150" cy="120" r="104" class="bx"/><path d="M150 120V30A90 90 0 0 0 60 120A90 90 0 0 0 150 210Z" fill="#2fd2b4"/><path d="M150 120V30A90 90 0 0 1 240 120Z" fill="#ffb84d"/><path d="M150 120H240A90 90 0 0 1 150 210Z" fill="#ff7a90"/>`+
+  [['#2fd2b4','½ de l’assiette : légumes','crus ou cuits, en variant'],['#ffb84d','¼ : féculents (glucides)','pain, pâtes, riz, pommes de terre'],['#ff7a90','¼ : protéines','viande, poisson, œufs, légumineuses']].map((r,i)=>`<rect x="300" y="${52+i*52}" width="18" height="18" rx="5" fill="${r[0]}"/><text x="328" y="${66+i*52}" font-size="14" font-weight="700">${r[1]}</text><text class="m" x="328" y="${84+i*52}" font-size="12">${r[2]}</text>`).join('')+`<text class="m" x="300" y="222" font-size="12">+ de l’eau, un fruit ou un laitage selon le repas</text>`,'Schéma de l’assiette équilibrée');
+const CAP=['Avec l’insuline (la « clé »), le sucre (●) entre dans les cellules ; sans insuline efficace, il s’accumule dans le sang.','Schéma simplifié : l’insuline lente agit toute la journée, la rapide agit après les repas.','La glycémie varie au fil de la journée : on cherche à rester dans la zone cible.','Repères de glycémie et réflexes. Les seuils exacts sont à définir avec votre médecin.','Repères de glycémie et « règle des 15 ». Les seuils exacts sont à définir avec votre médecin.','L’assiette équilibrée : un repère simple pour répartir les aliments.'];
+const GRP=['Comprendre ma maladie','Me surveiller','Bien manger','En savoir plus sur ma maladie'];
+const ART=TOP.map((x,i)=>({e:x[0],t:x[1],s:x[2],d:x[3],g:[0,0,1,1,1,2][i],f:[sv0,sv1,sv2,sv3,sv4,sv5][i]}));
+ART.push({e:'👥',t:'Combien de personnes sont touchées ?',s:'Le diabète concerne beaucoup de monde, en Belgique comme dans le reste du monde : vous n’êtes pas seul(e).',d:'',g:3});
+
+function stats(){
+  const ppl=Array.from({length:14},(_,i)=>`<svg viewBox="0 0 24 40" width="26" height="42" aria-hidden="true"><circle cx="12" cy="8" r="6" style="fill:${i?'var(--line)':'#4f8cff'}"/><path d="M3 38V26a9 9 0 0 1 18 0v12z" style="fill:${i?'var(--line)':'#4f8cff'}"/></svg>`).join('');
+  const bar=(n,v,c)=>`<div class="bar"><span>${n}</span><i style="--w:${v*10}%;--c:${c}"></i><b>${String(v).replace('.',',')} %</b></div>`;
+  return `<div class="card" style="margin-top:1.4rem"><h2>En Belgique : 1 personne sur 14</h2><div class="ppl" role="img" aria-label="1 personne sur 14">${ppl}</div>
+  <p class="muted" style="margin:0">Environ 810 000 personnes avaient un diabète diagnostiqué en 2022, et ce nombre augmente d’année en année.</p>
+  <h2 style="margin-top:1.2rem">Part de la population selon la région</h2>${bar('Wallonie',8.6,'#ff7a90')}${bar('Bruxelles',6.4,'#4f8cff')}${bar('Flandre',6.3,'#2fd2b4')}</div>
+  <div class="kps"><div class="card kp"><b>≈ 9 sur 10</b><span>ont un diabète de type 2. Le type 1 concerne environ 5 % des personnes (≈ 40 000 en Belgique, dont plus de 3 000 enfants et adolescents).</span></div>
+  <div class="card kp"><b>589 millions</b><span>d’adultes vivent avec un diabète dans le monde (1 sur 9) ; 853 millions sont attendus en 2050.</span></div>
+  <div class="card kp"><b>4 sur 10</b><span>ne savent pas qu’elles ont un diabète dans le monde (≈ 252 millions de personnes) : le dépistage compte.</span></div></div>
+  <p class="foot" style="text-align:left">Sources : Agence InterMutualiste (IMA) via Belga, 2024 ; Chambre des représentants (DOC 55 2695) ; IDF Diabetes Atlas, 11e édition, 2025.</p>`;
+}
+function artH(i){
+  const a=ART[i],full=detail()>1;
+  const call={3:'Appelez le 112 en cas de nausées, vomissements, douleurs au ventre, respiration rapide ou somnolence.',4:'Si la personne perd connaissance : rien à boire ni à manger, la mettre sur le côté et appeler le 112.'}[i];
+  return `<button class="bk" data-go="home">← Toutes les questions</button><p class="eyebrow">${GRP[a.g]}</p><h1>${a.t}</h1><p class="lead">${a.s}</p>
+  ${i===6?stats():`<figure class="fig">${a.f()}<figcaption>${CAP[i]}</figcaption></figure>${full?`<p class="body">${a.d}</p>`:`<details class="more"><summary>Plus de détails</summary><p class="body">${a.d}</p></details>`}`}
+  ${call?`<div class="alert">🚨 ${call}</div>`:''}
+  <nav class="pn">${i>0?`<button class="pnb" data-go="${i-1}">← ${ART[i-1].t}</button>`:'<span></span>'}${i<ART.length-1?`<button class="pnb" data-go="${i+1}">${ART[i+1].t} →</button>`:'<span></span>'}</nav>`;
+}
+const qcard=(a,i)=>`<button class="qc" data-go="${i}" style="--c:${P[i%5]}"><span class="ic">${a.e}</span><span><b>${a.t}</b><small>${a.s}</small></span></button>`;
+function homeH(){
+  const g=['lt3m','m3y1'].includes(S.since)?0:S.since==='y1_5'?1:2;
+  const tip=TIPS[S.role==='proche'?'p':theme()==='kid'?'k':theme()==='senior'?'s':'a'];
+  return `<section><p class="eyebrow">Mon espace</p><h1>${tu()?`Salut ${esc(S.name)} 👋`:`Bonjour, ${esc(S.name)}`}</h1><div class="chips">${[L.role[S.role],L.age[S.age],L.type[S.type],L.since[S.since]].filter(Boolean).map((x,i)=>`<span class="chip" style="--c:${P[i]}">${x}</span>`).join('')}</div></section>
+  <div class="two"><div class="card"><h2>${t('Vos','Tes')} priorités du moment</h2><ul>${li(PRIO[g])}</ul></div><div class="card"><h2>${tip[0]}</h2><ul>${li(tip[1])}</ul></div></div>
+  <section><h2 class="sec">${t('Vos','Tes')} questions</h2><input id="q" class="srch" type="search" placeholder="Rechercher : hypoglycémie, insuline, alimentation…" aria-label="Rechercher une question"><div class="grid" id="qs"></div></section>
+  <div class="card" style="margin-top:1.6rem"><h2>Ressources utiles en Belgique</h2><ul>
+  <li><a href="https://www.diabete.be" target="_blank" rel="noopener">Association du Diabète</a> : information, conseils et soutien.</li>
+  <li><a href="https://www.inami.fgov.be" target="_blank" rel="noopener">Trajet de soins et convention diabète (INAMI)</a> : suivi coordonné et prise en charge du matériel.</li>
+  <li>Urgence vitale : 112.</li></ul></div>
+  <p class="foot">Site réalisé dans le cadre d’un travail de fin d’études (TFE). Les informations sont données à titre éducatif et ne remplacent pas l’avis d’un médecin ou d’un professionnel de santé.<br><button class="lnk" data-lg>🔒 Confidentialité et secret professionnel</button></p>`;
+}
+function search(){
+  const q=$('#q'),g=$('#qs');
+  const draw=()=>{const v=q.value.trim().toLowerCase();const r=ART.map((a,i)=>[a,i]).filter(([a])=>!v||(a.t+a.s+a.d).toLowerCase().includes(v));
+    g.innerHTML=r.length?r.map(([a,i])=>qcard(a,i)).join(''):'<p class="muted">Aucune question ne correspond à votre recherche.</p>'};
+  q.oninput=draw;draw();
+}
+function show(v){
+  const el=document.createElement('div');el.className='in';el.innerHTML=v==='home'?homeH():artH(v);
+  [...el.children].forEach((c,i)=>c.style.setProperty('--i',i));
+  $('#main').replaceChildren(el);
+  document.querySelectorAll('.qi').forEach(b=>b.classList.toggle('on',b.dataset.go==v));
+  const on=document.querySelector('.qi.on');if(on&&on.closest('.grp'))on.closest('.grp').open=true;
+  $('#side').classList.remove('open');scrollTo({top:0,behavior:'smooth'});
+  if(v==='home')search();
+}
+function legal(){
+  openSheet(`<h2>🔒 Confidentialité et secret professionnel</h2>
+  <h3>Ce site ne conserve aucune donnée</h3><p>Aucun compte, aucun cookie, aucun stockage dans votre navigateur, aucune base de données : ce que vous saisissez reste dans la mémoire de cette page et disparaît quand vous la fermez. Entre les deux pages du site, vos choix voyagent dans la partie de l’adresse située après le « # », qui n’est jamais envoyée à un serveur.</p>
+  <h3>Services tiers</h3><p>Les polices de caractères (Google Fonts) et la bibliothèque de création de PDF (cdnjs) sont chargées depuis des serveurs externes, qui peuvent voir votre adresse IP mais jamais vos réponses.</p>
+  <h3>RGPD, règlement (UE) 2016/679</h3><ul><li>Art. 9 : les données de santé sont des données sensibles, soumises à une protection renforcée.</li><li>Art. 5, §1, c) et e) : minimisation des données et limitation de leur conservation. Ici, rien n’est collecté ni conservé.</li><li>Art. 25 : protection des données dès la conception et par défaut.</li></ul>
+  <h3>Secret professionnel et droits du patient</h3><p>L’article 458 du Code pénal belge impose le secret professionnel aux professionnels de santé, et la loi du 22 août 2002 relative aux droits du patient protège sa vie privée (art. 10). Ce site n’est pas un professionnel de santé et ne recueille aucune donnée couverte par ce secret. La fiche PDF que vous générez vous appartient : vous seul(e) décidez à qui la remettre.</p>
+  <h3>Un doute, une question ?</h3><p><a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener" style="color:var(--ac);font-weight:700">Autorité de protection des données (Belgique)</a></p>
+  <p style="font-size:.8rem">Texte informatif : il ne constitue pas un avis juridique.</p>`);
+}
+$('#side').innerHTML=`<button class="cl" aria-label="Fermer le menu">×</button><h2 class="st">Menu des questions</h2><button class="qi" data-go="home">🏠 Accueil</button>`+
+  GRP.map((g,gi)=>`<details class="grp"${gi?'':' open'}><summary>${g}</summary>${ART.map((a,i)=>a.g===gi?`<button class="qi" data-go="${i}"><span>${a.e}</span>${a.t}</button>`:'').join('')}</details>`).join('')+
+  `<button class="lg" data-lg>🔒 Aucune donnée conservée<br><small>Confidentialité et secret professionnel</small></button>`;
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){show(g.dataset.go==='home'?'home':+g.dataset.go);return}
+  if(e.target.closest('[data-lg]'))legal();
+  if(e.target.closest('#mn'))$('#side').classList.toggle('open');
+  if(e.target.closest('.cl'))$('#side').classList.remove('open');
+});
+show('home');
+</script>
+</body>
+</html>
