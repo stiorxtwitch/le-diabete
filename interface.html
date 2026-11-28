@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Mon espace — Le Diabète ? C'est pas soricier !</title>
+<link id="ico" rel="icon" type="image/png" href="https://i.imgur.com/JBWo5Nc.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/JBWo5Nc.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -20,6 +22,16 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0b1020;--ink:#eef2ff;--muted:#a9b4cb;--line:#2a3550;--card:#131b33;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0b1020;--ink:#eef2ff;--muted:#a9b4cb;--line:#2a3550;--card:#131b33;color-scheme:dark}
+
+/* Logo : version claire / foncée */
+.logo{height:30px;width:auto;display:block}
+.logo.d{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo.l{display:none}
+  :root:not([data-theme="light"]) .logo.d{display:block}
+}
+:root[data-theme="dark"] .logo.l{display:none}
+:root[data-theme="dark"] .logo.d{display:block}
 
 /* Thèmes selon l'âge */
 html[data-age=kid]{--font:"Fredoka",system-ui,sans-serif;--fs:19px;--fw:500;--r:30px;--bw:3px;--ease:cubic-bezier(.3,1.5,.5,1);--hov:-6px}
@@ -163,7 +175,11 @@ html[data-age=kid] .body h3::before{content:"✨ "}
 <body>
 <header class="hd">
   <button id="pf"></button>
-  <span class="br"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C11 1 2 11 2 17a9 9 0 0 0 18 0C20 11 11 1 11 1z" fill="#4f8cff"/><path d="M6 17a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Le Diabète ? C'est pas soricier !</span></span>
+  <span class="br">
+    <img class="logo l" src="https://i.imgur.com/JBWo5Nc.png" alt="Logo du site">
+    <img class="logo d" src="https://i.imgur.com/dCEbXVc.png" alt="Logo du site">
+    <span>Le Diabète ? C'est pas soricier !</span>
+  </span>
   <button id="mn" aria-label="Ouvrir le menu des questions">Questions ☰</button>
 </header>
 <div class="wrap"><main id="main" aria-live="polite"></main><aside class="side" id="side" aria-label="Menu des questions"></aside></div>
@@ -421,6 +437,18 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.cl'))$('#side').classList.remove('open');
 });
 show('home');
+
+/* Icône du site selon le thème clair / foncé */
+(function(){
+  const LIGHT='https://i.imgur.com/JBWo5Nc.png',DARK='https://i.imgur.com/dCEbXVc.png';
+  const mq=matchMedia('(prefers-color-scheme: dark)');
+  const apply=()=>{
+    const forced=document.documentElement.dataset.theme;
+    const dark=forced?forced==='dark':mq.matches;
+    const l=document.getElementById('ico');if(l)l.href=dark?DARK:LIGHT;
+  };
+  apply();mq.addEventListener('change',apply);
+})();
 </script>
 </body>
 </html>
