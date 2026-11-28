@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comprendre le diabète</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -132,47 +134,6 @@ html[data-age=kid] .opt.picked{animation:boing .45s}
   border-radius:0 var(--r) var(--r) 0;padding:1rem 1.2rem;font-size:.92rem;color:var(--muted)}
 html[data-age=senior] .note{font-size:.95rem;color:var(--ink);border-left-width:8px}
 
-/* Accueil */
-#pf{position:fixed;z-index:5;left:max(14px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 14px);background:var(--card);border:var(--bw) solid var(--line);color:var(--ink);border-radius:99px;padding:.5rem 1rem;font-weight:700;font-size:.92rem;cursor:pointer;transition:border-color .25s,transform .25s}
-#pf:hover{border-color:var(--ac);transform:translateY(-2px)}
-#pf[hidden]{display:none}
-.screen.home{text-align:left;max-width:760px;margin:0 auto}
-.home h1,.home .sub{text-align:center;max-width:none}
-.card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:1.1rem 1.3rem;margin-top:1rem}
-.card h2{margin:0 0 .6rem;font-size:1.1rem;font-weight:700}
-.sec{margin:2.2rem 0 -.2rem;font-size:1.35rem;font-weight:700}
-.card ul{margin:0;padding-left:1.2rem}.card li{margin:.4rem 0}
-.card a{color:var(--ac);font-weight:700}
-.topic{transition:border-color .25s}.topic:hover{border-color:var(--c)}
-.topic summary{display:flex;align-items:center;gap:1rem;cursor:pointer;list-style:none}
-.topic summary::-webkit-details-marker{display:none}
-.topic summary::after{content:"+";margin-left:auto;font-size:1.6rem;color:var(--muted);transition:transform .3s var(--ease)}
-.topic[open] summary::after{transform:rotate(45deg)}
-.topic .dot em{display:block}
-.topic p{margin:.8rem 0 0;color:var(--muted)}
-html[data-age=senior] .topic p{color:var(--ink)}
-.legal{margin:1.6rem 0 0;font-size:.82rem;color:var(--muted);text-align:center}
-/* Panneau profil et formulaire */
-.ov{position:fixed;inset:0;z-index:20;background:rgba(5,10,25,.55);display:flex;opacity:0;transition:opacity .25s}
-.ov.on{opacity:1}.ov[hidden]{display:none}
-.sheet{position:relative;width:min(480px,100%);height:100%;overflow-y:auto;background:var(--bg);padding:3.6rem 1.4rem 2rem;text-align:left;transform:translateX(-36px);transition:transform .4s var(--ease)}
-.ov.on .sheet{transform:none}
-.x{position:absolute;top:12px;right:14px;width:2.6rem;height:2.6rem;border-radius:50%;border:var(--bw) solid var(--line);background:var(--card);font-size:1.4rem;cursor:pointer}
-.sheet h2{margin:0 0 1rem;font-size:1.4rem}
-.sheet .muted{color:var(--muted);margin:0}
-.rec{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;margin:0 0 1.2rem}.rec dt{color:var(--muted)}.rec dd{margin:0;font-weight:700}
-.btn{display:block;width:100%;margin-top:.8rem;padding:.95rem 1rem;border-radius:var(--r);border:var(--bw) solid var(--line);background:var(--card);font-weight:700;cursor:pointer;transition:transform .25s}
-.btn:hover{transform:translateY(-2px)}
-.btn.hosp{background:#e5484d;border-color:#e5484d;color:#fff}
-.btn.pdf{background:linear-gradient(135deg,#4f8cff,#7b6cff);border:0;color:#fff;margin-top:1.4rem}
-.fr{margin-top:1rem}.fr>label:first-child{display:block;font-weight:700;font-size:.92rem;margin-bottom:.3rem}
-.fr input:not([type=checkbox]),.fr select,.fr textarea{width:100%;font:inherit;padding:.7rem .8rem;border:var(--bw) solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);transition:opacity .25s,background .25s}
-.fr :disabled{opacity:.4;background:var(--line)}
-.unk{display:flex;gap:.5rem;align-items:center;margin-top:.4rem;font-size:.85rem;color:var(--muted);cursor:pointer}
-.info{margin-left:.4rem;border:0;background:none;color:var(--ac);font-size:1rem;cursor:pointer}
-.tip{margin:.2rem 0 .5rem;font-size:.85rem;color:var(--muted);background:var(--card);border-radius:10px;padding:.6rem .8rem}
-.okbox{margin-top:1rem;padding:1rem;border-radius:var(--r);background:color-mix(in srgb,#2fd2b4 18%,var(--card));border:var(--bw) solid #2fd2b4;font-size:.92rem}
-.err{color:#e5484d;font-weight:700;margin:.8rem 0 0}
 /* Récap */
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.8rem}
 .chip{border:var(--bw) solid var(--line);background:var(--card);border-radius:99px;padding:.45rem 1rem;font-size:.92rem;
@@ -193,9 +154,7 @@ html[data-age=senior] .topic p{color:var(--ink)}
 <button id="back" hidden>Retour</button>
 <div class="blobs" id="blobs" aria-hidden="true"></div>
 <main><div id="app" aria-live="polite"></div></main>
-<button id="pf" hidden></button>
-<div id="ov" class="ov" hidden></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
 <script>
 const $=s=>document.querySelector(s);
@@ -270,104 +229,6 @@ function content(k){
     o:`<div class="chips">${chips}</div><button class="again" id="again">Recommencer</button>`,n:''};
 }
 
-/* Contenu de la page principale */
-const TOP=[
-['🧬','Le diabète, c’est quoi ?','Le corps a du mal à utiliser le sucre (glucose) du sang comme énergie, parce que l’insuline manque ou agit mal.','Type 1 : le pancréas ne fabrique plus d’insuline. Il apparaît surtout chez l’enfant et le jeune adulte, et n’est lié ni à l’alimentation ni à un manque de volonté. Type 2 : le corps utilise mal l’insuline. Plus fréquent avec l’âge, il est favorisé par l’hérédité, le surpoids et le manque d’activité.'],
-['💉','L’insuline','Hormone qui fait entrer le sucre du sang dans les cellules. Si le corps n’en fait plus assez, on en apporte avec un stylo ou une pompe.','Le type 1 nécessite toujours de l’insuline. Dans le type 2, elle devient utile quand les comprimés, l’alimentation et l’activité ne suffisent plus : ce n’est pas un échec. L’insuline lente agit toute la journée, la rapide agit au moment des repas. Les doses sont fixées avec l’équipe médicale.'],
-['📊','Contrôler sa glycémie','Mesurer le sucre dans le sang aide à adapter repas, activité et traitement, et à éviter les valeurs trop basses ou trop hautes.','On mesure au bout du doigt ou avec un capteur. L’HbA1c est une prise de sang, en général tous les 3 mois : elle donne la moyenne du sucre sur les 3 derniers mois. L’objectif est personnel : il est fixé avec le médecin (souvent autour de 7 %).'],
-['🔥','L’hyperglycémie (trop de sucre)','Trop de sucre dans le sang. Signes : grande soif, envie d’uriner souvent, fatigue, vue floue.','Que faire : boire de l’eau, mesurer la glycémie et suivre le plan donné par l’équipe médicale. Appelez le 112 en cas de nausées ou vomissements, douleurs au ventre, respiration rapide, haleine fruitée ou somnolence : cela peut être grave, surtout dans le type 1.'],
-['🧊','L’hypoglycémie (pas assez de sucre)','Pas assez de sucre dans le sang (souvent sous 70 mg/dl). Signes : tremblements, sueurs, faim soudaine, pâleur, vertiges, irritabilité.','Geste immédiat : prendre 15 g de sucre rapide (3 morceaux de sucre ou un demi-verre de jus ou de soda non light), recontrôler après 15 minutes et recommencer si besoin. Si la personne est trop confuse pour avaler ou perd connaissance : rien à boire ni à manger, la mettre sur le côté, appeler le 112 (glucagon si disponible et si un proche sait l’utiliser).'],
-['🥗','L’alimentation','Il n’existe pas un seul régime diabétique ni d’aliment totalement interdit. L’idée : des repas réguliers et équilibrés.','Les glucides (pain, féculents, fruits, lait) font monter la glycémie : on les répartit sur la journée. L’index glycémique indique la vitesse de cette montée : céréales complètes, légumineuses et légumes la ralentissent. Idées reçues : le sucre ne provoque pas le diabète et on ne doit pas supprimer le pain. Selon le traitement : alimentation équilibrée, méditerranéenne ou comptage des glucides. Un diététicien aide à choisir.']];
-const PRIO=[
-['Comprendre les bases : diabète, insuline, glycémie','Savoir reconnaître et traiter une hypoglycémie','Rencontrer l’équipe de soins : médecin, diabétologue, infirmier, diététicien'],
-['Installer une routine de mesures et de repas qui tienne au quotidien','Apprendre à adapter selon les repas et l’activité','Oser parler de ce qui pèse : fatigue, stress, ras-le-bol'],
-['Faire le point chaque année : yeux, reins, pieds, tension','Se tenir au courant des nouveautés : capteurs, pompes','Éviter la lassitude et garder le cap']];
-const TIPS={
-k:['Ton quotidien : école, sport, sorties',['École : préviens un adulte de confiance et garde du sucre et ton matériel dans ton sac.','Sport : bouger, c’est top ! Mesure avant et après, et emporte une collation.','Sorties : tu peux faire comme les autres, il suffit de prévoir du sucre et ton matériel.','Aucune culpabilité : une glycémie qui varie, ça arrive à tout le monde.']],
-a:['Conseils pratiques : travail et conduite',['Travail : prévoyez des moments pour mesurer et manger, avec du sucre à portée de main. Prévenir un collègue de confiance peut aider.','Conduite : ne prenez pas le volant en cas de malaise ou d’hypoglycémie. Sous insuline, mesurez avant de partir selon les consignes de votre médecin et gardez du sucre dans la voiture.']],
-s:['Sécurité et soin des pieds',['Sécurité : gardez toujours du sucre sur vous, ainsi qu’une carte indiquant que vous avez le diabète. En cas de sueurs, tremblements ou confusion, prenez du sucre sans attendre.','Pieds : regardez-les chaque jour (plaie, rougeur, ampoule), séchez bien entre les orteils, ne marchez jamais pieds nus. Consultez vite en cas de plaie.','Médicaments : gardez la liste à jour et ne changez jamais une dose sans avis médical.']],
-p:['Comprendre et aider au quotidien',['Le diabète demande des gestes de chaque jour : ce n’est ni de la faute de la personne, ni une question de volonté.','Aider sans surveiller : proposez, demandez ce qui aide, évitez les remarques sur chaque aliment.','Savoir réagir : connaître les signes d’hypoglycémie, savoir où est le sucre et quand appeler le 112.']]};
-const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-
-function home(){
-  const th=theme(),g=['lt3m','m3y1'].includes(S.since)?0:S.since==='y1_5'?1:2;
-  const tip=TIPS[S.role==='proche'?'p':th==='kid'?'k':th==='senior'?'s':'a'],full=detail()>1;
-  return `<h1>${tu()?`Salut ${esc(S.name)} 👋`:`Bonjour, ${esc(S.name)}`}</h1>
-  <p class="sub">${[L.type[S.type],L.since[S.since]].filter(Boolean).join(' · ')}</p>
-  <div class="card"><h2>${t('Vos','Tes')} priorités du moment</h2><ul>${li(PRIO[g])}</ul></div>
-  <div class="card"><h2>${tip[0]}</h2><ul>${li(tip[1])}</ul></div>
-  <h2 class="sec">Comprendre le diabète</h2>
-  ${TOP.map((x,i)=>`<details class="card topic" style="--c:${P[i%5]}"><summary><span class="dot"><em>${x[0]}</em></span><b>${x[1]}</b></summary><p>${x[2]}</p>${full?`<p>${x[3]}</p>`:''}</details>`).join('')}
-  <div class="card"><h2>Ressources utiles en Belgique</h2><ul>
-  <li><a href="https://www.diabete.be" target="_blank" rel="noopener">Association du Diabète</a> : information, conseils et soutien.</li>
-  <li><a href="https://www.inami.fgov.be" target="_blank" rel="noopener">Trajet de soins et convention diabète (INAMI)</a> : suivi coordonné et prise en charge du matériel.</li>
-  <li>Urgence vitale : 112.</li></ul></div>
-  <p class="legal">Site réalisé dans le cadre d’un travail de fin d’études (TFE). Les informations sont données à titre éducatif et ne remplacent pas l’avis d’un médecin ou d’un professionnel de santé.</p>`;
-}
-
-/* Panneau profil et fiche de liaison */
-const ov=$('#ov');let ovt=0;
-function openSheet(h){clearTimeout(ovt);ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="x" aria-label="Fermer">×</button>${h}</div>`;ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));ov.querySelector('.x').onclick=closeSheet;ov.querySelector('.x').focus()}
-function closeSheet(){ov.classList.remove('on');ovt=setTimeout(()=>{ov.hidden=true;ov.innerHTML=''},280)}
-ov.addEventListener('click',e=>{
-  if(e.target===ov)closeSheet();
-  const h=e.target.dataset.h;if(h){const q=$('#t_'+h);q.hidden=!q.hidden}
-});
-ov.addEventListener('change',e=>{const u=e.target.dataset.u;if(!u)return;const f=$('#f_'+u);f.disabled=e.target.checked;if(e.target.checked)f.value=''});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeSheet()});
-$('#pf').onclick=()=>{
-  const rows=[['Prénom',S.name],['Statut',L.role[S.role]],['Âge',L.age[S.age]],['Type de diabète',L.type[S.type]],['Ancienneté',L.since[S.since]]];
-  openSheet(`<h2>👤 Mon profil</h2><dl class="rec">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1]||'—')}</dd>`).join('')}</dl>
-  <button class="btn" id="ed">✏️ Modifier mes choix</button>
-  <button class="btn hosp" id="ho">🏥 Je suis hospitalisé(e)</button>`);
-  $('#ed').onclick=()=>{closeSheet();go('role')};
-  $('#ho').onclick=hospForm;
-};
-const FLD=[['nom','Nom et prénom','text',0],['dob','Date de naissance','date',0],
-['cn','Personne de confiance à prévenir : nom','text',0],['ct','Personne de confiance : téléphone','tel',0],
-['type','Type de diabète','select',1],['an','Année du diagnostic','number',1],
-['hb','Dernière HbA1c','text',1,'L’HbA1c est une prise de sang qui reflète la glycémie moyenne des 3 derniers mois. Le résultat figure sur le bilan sanguin (en % ou en mmol/mol).'],
-['tt','Traitement détaillé (comprimés, insuline lente et rapide, doses)','textarea',1],
-['mat','Matériel utilisé (stylos, pompe, capteur…)','text',1],['reg','Régime suivi','text',1],
-['all','Allergies','text',1],['med','Médecin traitant / diabétologue','text',1]];
-const fld=([id,l,ty,u,h])=>{
-  const inp=ty==='textarea'?`<textarea id="f_${id}" rows="3"></textarea>`:ty==='select'?`<select id="f_${id}"><option value="">—</option><option>Type 1</option><option>Type 2</option><option>Autre / à préciser</option></select>`:`<input id="f_${id}" type="${ty}"${ty==='number'?' min="1930" max="2100"':''}>`;
-  return `<div class="fr"><label for="f_${id}">${l}${h?`<button type="button" class="info" data-h="${id}" aria-label="Explication">ⓘ</button>`:''}</label>${h?`<p class="tip" id="t_${id}" hidden>${h}</p>`:''}${inp}${u?`<label class="unk"><input type="checkbox" data-u="${id}"> Je ne connais pas la réponse</label>`:''}</div>`;
-};
-function hospForm(){
-  openSheet(`<h2>🏥 Fiche de liaison hospitalière</h2><p class="muted">Remplissez ce que vous savez : un PDF clair sera créé pour l’équipe soignante.</p>${FLD.map(fld).join('')}
-  <p class="err" id="err" role="alert"></p><button class="btn pdf" id="mk">📄 Générer mon PDF</button>
-  <p class="okbox" id="okb" hidden>✅ Votre fiche d’hospitalisation PDF a bien été générée ! Pour respecter votre vie privée, aucune information n’est sauvegardée sur ce site. Vos données s’effaceront dès que vous quitterez cette page. Conservez précieusement ce PDF sur votre téléphone ou imprimez-le. Si vous avez besoin d’un autre fichier ou si votre traitement change, il vous suffira de répondre à nouveau aux questions.</p>`);
-  $('#f_nom').value=S.name;$('#f_type').value={t1:'Type 1',t2:'Type 2'}[S.type]||'';
-  $('#mk').onclick=makePdf;
-}
-async function savePdf(doc,name){
-  try{const d=window.claude&&await claude.use('downloads');
-    if(d){await d.save({filename:name,data:doc.output('blob')});return true}
-  }catch(e){if(e&&e.code==='declined')return false}
-  doc.save(name);return true;
-}
-async function makePdf(){
-  const er=$('#err');er.textContent='';
-  const J=window.jspdf;if(!J){er.textContent='Le générateur de PDF n’a pas pu se charger. Vérifiez la connexion et rechargez la page.';return}
-  if(!$('#f_nom').value.trim()){er.textContent='Merci d’indiquer votre nom et prénom.';$('#f_nom').focus();return}
-  const doc=new J.jsPDF({unit:'mm',format:'a4'});let y=20;
-  doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('Fiche de liaison hospitalière',20,y);y+=7;
-  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Patient diabétique - fiche remplie par le patient le '+new Date().toLocaleDateString('fr-BE'),20,y);y+=4;
-  doc.line(20,y,190,y);y+=8;
-  FLD.forEach(([id,l,,u])=>{
-    const el=$('#f_'+id),unk=u&&$(`[data-u="${id}"]`).checked;
-    let v=unk?'Non connu du patient':(el.value.trim()||'Non renseigné');
-    if(id==='dob'&&!unk&&el.value)v=el.value.split('-').reverse().join('/');
-    const A=doc.splitTextToSize(l,170),B=doc.splitTextToSize(v,170);
-    if(y+(A.length+B.length)*5+4>280){doc.addPage();y=20}
-    doc.setFont('helvetica','bold');doc.text(A,20,y);y+=A.length*5;
-    doc.setFont('helvetica','normal');doc.text(B,20,y);y+=B.length*5+4;
-  });
-  doc.setFontSize(8);doc.text('Document rempli par le patient : il ne remplace pas un dossier médical. Aucune donnée n’est conservée par le site.',20,287);
-  if(await savePdf(doc,'fiche-liaison-hospitaliere.pdf')){const o=$('#okb');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'center'})}
-}
-
 function render(k){
   cur=k;
   H.dataset.age=theme();
@@ -378,7 +239,7 @@ function render(k){
     html=`<h1>Bienvenue. Comment vous appelez-vous ?</h1><div class="nm"><input class="field" id="nm" maxlength="24" autocomplete="given-name" aria-label="Votre prénom" placeholder="Votre prénom"><button class="go" id="go" aria-label="Continuer" disabled>${arrow}</button></div>`;
   }else if(k==='greet'){
     html=`<h1 class="hello" aria-label="Bonjour, ${esc(S.name)}"><span class="l" aria-hidden="true">${letters('Bonjour,',0)}</span><span class="l" aria-hidden="true" style="font-size:min(1em,${(88/(Math.max(S.name.length,6)*.62)).toFixed(1)}vw)">${letters(S.name,8)}</span></h1><div class="bar"></div>`;
-  }else if(k==='home'){el.classList.add('home');html=home();
+  }else if(false){
   }else{
     const c=content(k);
     html=`${theme()==='kid'?`<div class="em" aria-hidden="true">${c.e}</div>`:''}<h1>${c.h}</h1><p class="sub">${c.s}</p>${c.o}`;
@@ -387,8 +248,7 @@ function render(k){
   [...el.children].forEach((c,i)=>c.style.setProperty('--i',i));
   app.replaceChildren(el);
   $('#prog').style.width=(FLOW[k]||(k==='greet'?10:0))+'%';
-  $('#back').hidden=!hist.length||['name','greet','home'].includes(k);
-  $('#pf').hidden=k!=='home';if(k==='home')$('#pf').textContent='👤 Mon Profil ('+S.name+')';
+  $('#back').hidden=!hist.length||k==='name'||k==='greet';
   $('#back').textContent=tu()?'Retour':'Retour';
   main0();
   if(k==='name'){
@@ -412,6 +272,12 @@ function go(k,back){
   if(old){old.classList.add('out');setTimeout(run,270)}else run();
 }
 function phase(p){B.dataset.p=p}
+/* Fin des choix : on ouvre la page d'interface. Les choix voyagent dans le fragment (#), jamais envoyé à un serveur. */
+function leave(){
+  busy=true;const old=app.firstElementChild;if(old)old.classList.add('out');phase('greet');
+  const q=new URLSearchParams({n:S.name,r:S.role,a:S.age,t:S.type,s:S.since});
+  setTimeout(()=>{location.href='interface.html#'+q},700);
+}
 function submit(){
   const v=$('#nm').value.trim();if(!v)return;
   S.name=v.charAt(0).toUpperCase()+v.slice(1);
@@ -424,7 +290,7 @@ function choose(v){
   if(cur==='role'){S.role=v;go('age')}
   else if(cur==='age'){S.age=v;go('type')}
   else if(cur==='type'){S.type=v;go('since')}
-  else if(cur==='since'){S.since=v;go('home')}
+  else if(cur==='since'){S.since=v;leave()}
 }
 function restart(){
   tok++;Object.assign(S,{name:'',role:'',age:'',type:'',since:''});hist=[];
