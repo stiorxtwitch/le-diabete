@@ -241,7 +241,7 @@ function content(k){
     adult:'Un design clair avec des explications détaillées.',senior:'Des caractères grands et épais, des contrastes élevés et des explications complètes.'}[theme()];
   const chips=[L.role[S.role],L.age[S.age],L.type[S.type],L.since[S.since]].filter(Boolean).map((x,i)=>`<span class="chip" style="--c:${P[i]}">${x}</span>`).join('');
   return{e:'🎉',h:tu()?(S.age==='lt18'?`Bravo ${esc(S.name)} !`:`Merci ${esc(S.name)} !`):`Merci, ${esc(S.name)}.`,
-    s:t('Voici votre profil. La suite du site s’y adaptera : ','Voilà ton profil. Le site va s’adapter : ')+ad,
+    s:t('Voici votre profil. La suite du site s’y adaptera : ','Voilà ton profil. Le site s’adapte à tes choix : ')+ad,
     o:`<div class="chips">${chips}</div><button class="again" id="again">Recommencer</button>`,n:''};
 }
 
